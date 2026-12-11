@@ -1,0 +1,239 @@
+{
+  "input": {
+    "states": [
+      "s0",
+      "s1",
+      "s2"
+    ],
+    "agents": [
+      "guard",
+      "intruder"
+    ],
+    "actions": {
+      "guard": [
+        "patrol",
+        "block",
+        "idle"
+      ],
+      "intruder": [
+        "wait",
+        "sneak"
+      ]
+    },
+    "transitions": [
+      {
+        "from": "s0",
+        "joint": [
+          "patrol",
+          "wait"
+        ],
+        "to": "s0"
+      },
+      {
+        "from": "s0",
+        "joint": [
+          "block",
+          "sneak"
+        ],
+        "to": "s1"
+      },
+      {
+        "from": "s1",
+        "joint": [
+          "block",
+          "wait"
+        ],
+        "to": "s1"
+      },
+      {
+        "from": "s2",
+        "joint": [
+          "idle",
+          "wait"
+        ],
+        "to": "s2"
+      },
+      {
+        "from": "s0",
+        "joint": [
+          "patrol",
+          "sneak"
+        ],
+        "to": "s0"
+      },
+      {
+        "from": "s0",
+        "joint": [
+          "block",
+          "wait"
+        ],
+        "to": "s0"
+      },
+      {
+        "from": "s0",
+        "joint": [
+          "idle",
+          "wait"
+        ],
+        "to": "s0"
+      },
+      {
+        "from": "s0",
+        "joint": [
+          "idle",
+          "sneak"
+        ],
+        "to": "s0"
+      },
+      {
+        "from": "s1",
+        "joint": [
+          "patrol",
+          "wait"
+        ],
+        "to": "s1"
+      },
+      {
+        "from": "s1",
+        "joint": [
+          "patrol",
+          "sneak"
+        ],
+        "to": "s1"
+      },
+      {
+        "from": "s1",
+        "joint": [
+          "block",
+          "sneak"
+        ],
+        "to": "s1"
+      },
+      {
+        "from": "s1",
+        "joint": [
+          "idle",
+          "wait"
+        ],
+        "to": "s1"
+      },
+      {
+        "from": "s1",
+        "joint": [
+          "idle",
+          "sneak"
+        ],
+        "to": "s1"
+      },
+      {
+        "from": "s2",
+        "joint": [
+          "patrol",
+          "wait"
+        ],
+        "to": "s2"
+      },
+      {
+        "from": "s2",
+        "joint": [
+          "patrol",
+          "sneak"
+        ],
+        "to": "s2"
+      },
+      {
+        "from": "s2",
+        "joint": [
+          "block",
+          "wait"
+        ],
+        "to": "s2"
+      },
+      {
+        "from": "s2",
+        "joint": [
+          "block",
+          "sneak"
+        ],
+        "to": "s2"
+      },
+      {
+        "from": "s2",
+        "joint": [
+          "idle",
+          "sneak"
+        ],
+        "to": "s2"
+      }
+    ],
+    "initial_state": "s0",
+    "labeling": {
+      "s0": [
+        "safe"
+      ],
+      "s1": [
+        "intruder_detected"
+      ],
+      "s2": [
+        "breach"
+      ]
+    },
+    "formula_natatl": "<{guard}, 2> G ¬breach"
+  },
+  "output": {
+    "strategy_natural": {
+      "warehouse_manager": [
+        {
+          "cond": "orders_pending",
+          "action": "prioritize_orders"
+        },
+        {
+          "cond": "congestion",
+          "action": "open_extra_lane"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "picker_team": [
+        {
+          "cond": "orders_pending",
+          "action": "pick_items"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "packer_station": [
+        {
+          "cond": "items_picked",
+          "action": "pack"
+        },
+        {
+          "cond": "packed",
+          "action": "label"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "carrier_dispatch": [
+        {
+          "cond": "label_pending",
+          "action": "book_truck"
+        },
+        {
+          "cond": "dispatch_queue",
+          "action": "load_truck"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+    "input": {
+      "states": [
+        "s0",
+        "s1",
+        "s2"
+      ],
+      "agents": [
+        "guard",
+        "intruder"
+      ],
+      "actions": {
+        "guard": [
+          "patrol",
+          "block",
+          "idle"
+        ],
+        "intruder": [
+          "wait",
+          "sneak"
+        ]
+      },
+      "transitions": [
+        {
+          "from": "s0",
+          "joint": [
+            "patrol",
+            "wait"
+          ],
+          "to": "s0"
+        },
+        {
+          "from": "s0",
+          "joint": [
+            "block",
+            "sneak"
+          ],
+          "to": "s1"
+        },
+        {
+          "from": "s1",
+          "joint": [
+            "block",
+            "wait"
+          ],
+          "to": "s1"
+        },
+        {
+          "from": "s2",
+          "joint": [
+            "idle",
+            "wait"
+          ],
+          "to": "s2"
+        },
+        {
+          "from": "s0",
+          "joint": [
+            "patrol",
+            "sneak"
+          ],
+          "to": "s0"
+        },
+        {
+          "from": "s0",
+          "joint": [
+            "block",
+            "wait"
+          ],
+          "to": "s0"
+        },
+        {
+          "from": "s0",
+          "joint": [
+            "idle",
+            "wait"
+          ],
+          "to": "s0"
+        },
+        {
+          "from": "s0",
+          "joint": [
+            "idle",
+            "sneak"
+          ],
+          "to": "s0"
+        },
+        {
+          "from": "s1",
+          "joint": [
+            "patrol",
+            "wait"
+          ],
+          "to": "s1"
+        },
+        {
+          "from": "s1",
+          "joint": [
+            "patrol",
+            "sneak"
+          ],
+          "to": "s1"
+        },
+        {
+          "from": "s1",
+          "joint": [
+            "block",
+            "sneak"
+          ],
+          "to": "s1"
+        },
+        {
+          "from": "s1",
+          "joint": [
+            "idle",
+            "wait"
+          ],
+          "to": "s1"
+        },
+        {
+          "from": "s1",
+          "joint": [
+            "idle",
+            "sneak"
+          ],
+          "to": "s1"
+        },
+        {
+          "from": "s2",
+          "joint": [
+            "patrol",
+            "wait"
+          ],
+          "to": "s2"
+        },
+        {
+          "from": "s2",
+          "joint": [
+            "patrol",
+            "sneak"
+          ],
+          "to": "s2"
+        },
+        {
+          "from": "s2",
+          "joint": [
+            "block",
+            "wait"
+          ],
+          "to": "s2"
+        },
+        {
+          "from": "s2",
+          "joint": [
+            "block",
+            "sneak"
+          ],
+          "to": "s2"
+        },
+        {
+          "from": "s2",
+          "joint": [
+            "idle",
+            "sneak"
+          ],
+          "to": "s2"
+        }
+      ],
+      "initial_state": "s0",
+      "labeling": {
+        "s0": [
+          "safe"
+        ],
+        "s1": [
+          "intruder_detected"
+        ],
+        "s2": [
+          "breach"
+        ]
+      },
+      "formula_natatl": "<{guard}, 2> G ¬breach"
+    },
+    "output": {
+      "strategy_natural": {
+        "guard": [
+          {
+            "cond": "intruder_detected",
+            "action": "block"
+          },
+          {
+            "cond": "safe",
+            "action": "patrol"
+          },
+          {
+            "cond": "T",
+            "action": "idle"
+          }
+        ]
+      },
+      "k_individual": {
+        "guard": 2
+      },
+      "k_used": 2,
+      "k_budget": 2,
+      "complexity_evidence": {
+        "guard": [
+          {
+            "cond": "intruder_detected",
+            "tokens": [
+              "intruder_detected"
+            ],
+            "cost": 1
+          },
+          {
+            "cond": "safe",
+            "tokens": [
+              "safe"
+            ],
+            "cost": 1
+          },
+          {
+            "cond": "T",
+            "tokens": [
+              "T"
+            ],
+            "cost": 0
+          }
+        ]
+      },
+      "notes": "The guard patrols when the area is safe and blocks when the intruder is detected, preventing breach."
+    },
+    "metadata": {
+      "verified": false,
+      "verifier": "NatATL",
+      "satisfaction_from": "s0",
+      "k_checked": null,
+      "satisfied_for_k": null,
+      "id": 6
+    }
+  }

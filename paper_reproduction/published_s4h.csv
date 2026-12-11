@@ -1,0 +1,3 @@
+source,states,coalition_size,k,configuration,approx_average_seconds
+S4H Fig. 4,10,3,not specified,sparse worst case,3600
+S4H Fig. 4,10,3,not specified,dense worst case,5400

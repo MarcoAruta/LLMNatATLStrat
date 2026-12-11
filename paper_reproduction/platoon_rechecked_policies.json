@@ -1,0 +1,528 @@
+{
+  "916": {
+    "strategy": {
+      "platoon_leader": [
+        {
+          "cond": "start_platoon",
+          "action": "accelerate"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "hold_speed"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "follower1": [
+        {
+          "cond": "start_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "follower2": [
+        {
+          "cond": "start_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "cut_in_vehicle": [
+        {
+          "cond": "start_platoon",
+          "action": "no_cut_in"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "no_cut_in"
+        },
+        {
+          "cond": "T",
+          "action": "no_cut_in"
+        }
+      ]
+    },
+    "repairs": [
+      "platoon_leader: final guard cruise_platoon -> T",
+      "follower1: final guard cruise_platoon -> T",
+      "follower2: final guard cruise_platoon -> T",
+      "cut_in_vehicle: final guard cruise_platoon -> T",
+      "cut_in_vehicle: fallback idle -> no_cut_in"
+    ],
+    "successors": {
+      "s0": [
+        "s1"
+      ],
+      "s1": [
+        "s2"
+      ],
+      "s2": [
+        "s2"
+      ]
+    }
+  },
+  "2308": {
+    "strategy": {
+      "platoon_leader": [
+        {
+          "cond": "start_platoon",
+          "action": "platoon_leader_act_0"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "platoon_leader_act_1"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "follower1": [
+        {
+          "cond": "start_platoon",
+          "action": "follower1_act_0"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "follower1_act_0"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "follower2": [
+        {
+          "cond": "start_platoon",
+          "action": "follower2_act_0"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "follower2_act_0"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "cut_in_vehicle": [
+        {
+          "cond": "start_platoon",
+          "action": "cut_in_vehicle_act_0"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "cut_in_vehicle_act_0"
+        },
+        {
+          "cond": "T",
+          "action": "cut_in_vehicle_act_0"
+        }
+      ]
+    },
+    "repairs": [
+      "cut_in_vehicle: fallback idle -> cut_in_vehicle_act_0"
+    ],
+    "successors": {
+      "s0": [
+        "s1"
+      ],
+      "s1": [
+        "s2"
+      ],
+      "s2": [
+        "s2"
+      ]
+    }
+  },
+  "2761": {
+    "strategy": {
+      "controller_0": [
+        {
+          "cond": "start_platoon",
+          "action": "accelerate"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "hold_speed"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "controller_1": [
+        {
+          "cond": "start_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "controller_2": [
+        {
+          "cond": "start_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "controller_3": [
+        {
+          "cond": "start_platoon",
+          "action": "no_cut_in"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "no_cut_in"
+        },
+        {
+          "cond": "T",
+          "action": "no_cut_in"
+        }
+      ]
+    },
+    "repairs": [
+      "controller_3: fallback idle -> no_cut_in"
+    ],
+    "successors": {
+      "s0": [
+        "s1"
+      ],
+      "s1": [
+        "s2"
+      ],
+      "s2": [
+        "s2"
+      ]
+    }
+  },
+  "2805": {
+    "strategy": {
+      "platoon_leader": [
+        {
+          "cond": "start_platoon",
+          "action": "accelerate"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "hold_speed"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "follower1": [
+        {
+          "cond": "start_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "follower2": [
+        {
+          "cond": "start_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "cut_in_vehicle": [
+        {
+          "cond": "start_platoon",
+          "action": "no_cut_in"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "no_cut_in"
+        },
+        {
+          "cond": "T",
+          "action": "no_cut_in"
+        }
+      ]
+    },
+    "repairs": [
+      "platoon_leader: final guard cruise_platoon -> T",
+      "follower1: final guard cruise_platoon -> T",
+      "follower2: final guard cruise_platoon -> T",
+      "cut_in_vehicle: final guard cruise_platoon -> T",
+      "cut_in_vehicle: fallback idle -> no_cut_in"
+    ],
+    "successors": {
+      "s0": [
+        "s1"
+      ],
+      "s1": [
+        "s2"
+      ],
+      "s2": [
+        "s2"
+      ]
+    }
+  },
+  "2962": {
+    "strategy": {
+      "player_0": [
+        {
+          "cond": "start_platoon",
+          "action": "move_0"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "move_1"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "player_1": [
+        {
+          "cond": "start_platoon",
+          "action": "move_0"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "move_0"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "player_2": [
+        {
+          "cond": "start_platoon",
+          "action": "move_0"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "move_0"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "player_3": [
+        {
+          "cond": "start_platoon",
+          "action": "move_0"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "move_0"
+        },
+        {
+          "cond": "T",
+          "action": "move_0"
+        }
+      ]
+    },
+    "repairs": [
+      "player_3: fallback idle -> move_0"
+    ],
+    "successors": {
+      "s0": [
+        "s1"
+      ],
+      "s1": [
+        "s2"
+      ],
+      "s2": [
+        "s2"
+      ]
+    }
+  },
+  "2999": {
+    "strategy": {
+      "player_0": [
+        {
+          "cond": "start_platoon",
+          "action": "accelerate"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "hold_speed"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "player_1": [
+        {
+          "cond": "start_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "player_2": [
+        {
+          "cond": "start_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "player_3": [
+        {
+          "cond": "start_platoon",
+          "action": "no_cut_in"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "no_cut_in"
+        },
+        {
+          "cond": "T",
+          "action": "no_cut_in"
+        }
+      ]
+    },
+    "repairs": [
+      "player_3: fallback idle -> no_cut_in"
+    ],
+    "successors": {
+      "s0": [
+        "s1"
+      ],
+      "s1": [
+        "s2"
+      ],
+      "s2": [
+        "s2"
+      ]
+    }
+  },
+  "3498": {
+    "strategy": {
+      "platoon_leader": [
+        {
+          "cond": "start_platoon",
+          "action": "accelerate"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "hold_speed"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "follower1": [
+        {
+          "cond": "start_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "follower2": [
+        {
+          "cond": "start_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "keep_distance"
+        },
+        {
+          "cond": "T",
+          "action": "idle"
+        }
+      ],
+      "cut_in_vehicle": [
+        {
+          "cond": "start_platoon",
+          "action": "no_cut_in"
+        },
+        {
+          "cond": "accelerating_platoon",
+          "action": "no_cut_in"
+        },
+        {
+          "cond": "T",
+          "action": "no_cut_in"
+        }
+      ]
+    },
+    "repairs": [
+      "cut_in_vehicle: fallback idle -> no_cut_in"
+    ],
+    "successors": {
+      "s0": [
+        "s1"
+      ],
+      "s1": [
+        "s2"
+      ],
+      "s2": [
+        "s2"
+      ]
+    }
+  }
+}

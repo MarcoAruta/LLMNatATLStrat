@@ -1,0 +1,5 @@
+Satisfiable: False
+Complexity Bound: 2
+Attempt: 1
+Reason:
+Formula non soddisfatta nello stato iniziale: Initial state s0: False

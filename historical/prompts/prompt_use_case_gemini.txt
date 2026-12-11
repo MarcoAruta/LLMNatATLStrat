@@ -1,0 +1,5 @@
+I need to build a process validator using ATL logic. Give me a
+
+list of 50 practical examples of simple concurrent systems that can be described
+
+using multi-agent systems and ATL logic. For structural examples, in a simple bulleted list, provide only a short string with the system name, such as "Vending Machine" or "Mutual Exclusion" or "Byzantine Theorem." Structure every item in the list with the name of the system and a brief description into round brakets. 

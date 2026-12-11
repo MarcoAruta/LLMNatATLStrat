@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+*.log
+_runs/
+output_samples/
+pruned_*.txt
+parser.out
+Qwen3/dataset.json
+Qwen3/strategies.json
+Qwen3/dataset_labeled.json

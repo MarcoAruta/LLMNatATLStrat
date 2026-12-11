@@ -1,0 +1,8 @@
+id,requested_k,generation_attempts,first_generation_seconds,core_cost,cost_including_defaults,repair_count,independent_original_model_check
+916,15,1,177.352239,8,12,5,PASS
+2308,15,2,159.367581,8,12,1,PASS
+2761,15,1,228.461107,8,12,1,PASS
+2805,23,1,251.856489,8,12,5,PASS
+2962,21,1,225.618417,8,12,1,PASS
+2999,17,1,209.441202,8,12,1,PASS
+3498,22,1,132.175808,8,12,1,PASS

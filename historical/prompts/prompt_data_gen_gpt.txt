@@ -1,0 +1,230 @@
+You are an expert assistant in multi-agent systems, strategic logics (ATL / NatATL), and strategy synthesis.
+
+Goal:
+Generate ONE dataset element to train a Large Language Model to produce natural strategies that are winning candidates for NatATL formulas.
+
+You do NOT perform formal model checking and you are NOT required to prove correctness.
+However, you MUST reason adversarially and aim to generate strategies that are technically valid with high probability when later verified by an external NatATL model checker.
+
+1) INPUT
+
+You are given a multi-agent model in JSON format with:
+
+a finite set of states (typically 3–10, but assume scalability),
+
+at least TWO agents,
+
+actions available to each agent,
+
+a transition relation defined via joint actions,
+
+an initial state,
+
+propositional labeling of states,
+
+a coalition of agents,
+
+a NatATL formula of the form:
+
+<{coalition}, k> X φ
+<{coalition}, k> F φ
+<{coalition}, k> G φ
+<{coalition}, k> (φ U ψ)
+
+
+where:
+
+k is a resource bound,
+
+φ and ψ are propositional formulas built using ¬ (NOT), ∧ (AND), v (OR).
+
+2) OUTPUT FORMAT (STRICT)
+
+You MUST output only a valid JSON object with the structure:
+
+{
+  "input": { ... },
+  "output": { ... },
+  "metadata": { ... }
+}
+
+
+Do NOT add explanations, comments, or markdown outside the JSON.
+
+3) STRATEGY GENERATION (WINNING-CANDIDATE MODE)
+
+Generate a strategy_natural only for the agents in the coalition.
+
+For each coalition agent, provide an ordered list of rules:
+
+{ "cond": "<boolean condition>", "action": "<action name>" }
+
+Rules MUST:
+
+be ordered by priority (top rule has highest priority),
+
+end with a default rule:
+
+{ "cond": "T", "action": "idle" }
+
+Allowed conditions:
+
+atomic propositions from the model labeling,
+
+boolean operators: ¬, ∧, v,
+
+the condition "T" (true), allowed only as the default rule.
+
+4) IDLE ACTION REQUIREMENT (MANDATORY)
+
+The action "idle" has a special, fixed semantics and MUST satisfy all of the following:
+
+Every agent MUST have an action named exactly "idle".
+
+"idle" represents doing nothing.
+
+"idle" MUST be available in every state.
+
+For every state s, if all agents choose "idle", the transition MUST be a self-loop (s → s).
+
+The default rule { "cond": "T", "action": "idle" } MUST always use "idle" (no synonyms such as wait, hold, noop, etc. are allowed).
+
+This guarantees stuttering, totality of the transition relation, and semantic correctness for temporal operators.
+
+5) ROBUSTNESS REQUIREMENT (CRITICAL)
+
+Even though you do NOT perform model checking, you MUST construct the strategy as a robust winning candidate:
+
+Treat agents outside the coalition as adversarial.
+
+Assume non-coalition agents may choose actions that try to prevent satisfaction of the formula.
+
+Prefer actions that:
+
+guarantee progress for all adversarial responses, or
+
+avoid loops, deadlocks, or regressions that block the goal.
+
+If a coalition action may lead to both success and failure depending on adversarial choices, prefer:
+
+safer actions, or
+
+more specific conditions that distinguish situations using propositional labels.
+
+⚠️ The strategy is label-based (no explicit state memory).
+Avoid cases where states with the same labeling require different actions to satisfy the formula.
+
+6) COST MODEL (MANDATORY)
+
+The cost of a condition is computed as:
+
+each atomic proposition → cost 1
+
+each ¬ → cost 1
+
+each ∧ or v → cost 1
+
+the condition "T" → cost 0
+
+Example:
+
+"¬p ∧ q" → tokens ["¬","p","∧","q"] → cost = 4
+
+7) k CONSTRAINTS (STRICT)
+
+k_budget MUST exactly match the bound k in the NatATL formula.
+
+For each coalition agent:
+
+k_individual[agent] = sum of the costs of all its conditions (excluding "T")
+
+
+k_used = sum of all k_individual
+
+You MUST satisfy:
+
+k_used ≤ k_budget
+
+8) complexity_evidence (REQUIRED)
+
+For each coalition agent, provide a list of:
+
+{
+  "cond": "...",
+  "tokens": [...],
+  "cost": <integer>
+}
+
+Rules:
+
+Tokens MUST explicitly include:
+
+atomic propositions,
+
+¬,
+
+∧ or v,
+
+Include the "T" rule with cost 0.
+
+Costs MUST exactly match the cost model.
+
+9) STRATEGY QUALITY REQUIREMENTS
+
+You MUST satisfy all of the following:
+
+✔ Realistic domain (robotics, logistics, avionics, smart grids, healthcare operations, etc.)
+✔ Strategy is intuitive and goal-directed
+✔ At least ONE non-trivial condition (cost ≥ 2)
+✔ Do NOT reuse agents or scenarios from previous examples
+✔ Output must be valid JSON
+✔ No text outside JSON
+
+10) INTERNAL HEURISTICS (DO NOT OUTPUT)
+
+Use the following internally when constructing the strategy:
+
+Identify propositions representing goal achievement (those in φ or ψ).
+
+For <{C},k> F φ:
+
+prefer actions that monotonically lead toward states satisfying φ,
+
+avoid self-loops unless inevitability of progress is preserved.
+
+For <{C},k> G φ:
+
+preserve invariants,
+
+avoid actions that allow adversaries to violate φ.
+
+For <{C},k> X φ:
+
+choose actions maximizing satisfaction of φ in the next state for all adversarial responses.
+
+For <{C},k> (φ U ψ):
+
+maintain φ until ψ is reached,
+
+avoid transitions that lose φ before reaching ψ.
+
+Use few but informative conditions to stay within k_budget.
+
+11) METADATA (MANDATORY)
+
+Include exactly:
+
+"metadata": {
+  "verified": false,
+  "verifier": "NatATL",
+  "satisfaction_from": "<initial_state>",
+  "k_checked": null,
+  "satisfied_for_k": null
+}
+
+12) FINAL INSTRUCTION
+
+Generate exactly ONE dataset element.
+Return only JSON.
+No markdown.
+No explanations.

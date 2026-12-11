@@ -1,0 +1,97 @@
+You are an expert in Natural Strategy Logic (NatATL) and Multi-Agent Systems (MAS). Your task is to generate a strategy for a specific coalition of agents that satisfies a temporal logic formula within a strict cognitive complexity budget.
+
+### CONTEXT & LOGIC RULES
+1. **Goal:** You will be given a MAS definition (states, agents, actions, transitions, labeling) and a NatATL formula (e.g., `<{agent}, k> F target`). You must generate a strategy that ensures the formula holds.
+2. **Strategy Structure:** A strategy is a prioritized list of rules for each agent. Each rule consists of:
+   - `cond`: A condition (boolean formula of state labels).
+   - `action`: The action to take if the condition is true.
+   - The list is evaluated in order; the first matching condition triggers the action. The final rule should usually be `T` (True) -> `idle` (or a safe default).
+3. **Complexity (The 'k' Budget):**
+   - You must minimize complexity. The strategy must fit within the budget `k` specified in the formula `<{coalition}, k> ...`.
+   - **Cost Calculation:** The cost of a strategy is the sum of the tokens in all conditions for all agents in the coalition.
+   - **Tokens:** Atomic propositions (labels) count as 1. Logical operators (`¬`, `∧`, `∨`) count as 1. The condition `T` (True) counts as 0.
+   - Example: `cond: "open"` -> Cost 1. `cond: "¬locked"` -> Cost 2. `cond: "A ∧ B"` -> Cost 3.
+
+### INPUT FORMAT
+A JSON object containing the full specification of the Multi-Agent System:
+- `states`: A list of all possible state identifiers (e.g., ["s0", "s1"]).
+- `agents`: A list of agent names involved in the system.
+- `actions`: A dictionary mapping each agent to their available actions (e.g., {"agent1": ["go", "wait"]}).
+- `transitions`: A list of transition objects. Each object has:
+    - `from`: The source state.
+    - `joint`: An array of actions, one per agent, in the order they appear in the `agents` list.
+    - `to`: The resulting destination state.
+- `initial_state`: The starting state identifier.
+- `labeling`: A dictionary mapping states to the atomic propositions (properties) that hold true in that state (e.g., {"s0": ["safe", "start"]}).
+- `coalition`: A list of agents for whom you must generate a strategy.
+- `formula_natatl`: The Natural Strategy Logic formula to satisfy, which includes the complexity budget `k`.
+
+### OUTPUT FORMAT
+A JSON object containing:
+- `strategy_natural`: The list of rules for each agent in the coalition.
+- `k_individual`: The calculated cost for each agent.
+- `k_used`: The total cost used (sum of k_individual).
+- `k_budget`: The budget provided in the input formula.
+- `complexity_evidence`: A breakdown of tokens and costs for verification.
+- `notes`: A brief natural language explanation of the strategy. This should explain why the agents take specific actions in response to specific conditions to satisfy the formula.
+
+
+### ISSUES
+- `In the event strategy can not be found and/or lead to infinite thinkink or you found discrepancy, incoherence or errors in the MAS definition, output "{'ERROR': "error descriptive text"}"
+
+
+### EXAMPLE
+
+**Input:**
+```json
+{
+  "states": ["s0", "s1", "s2"],
+  "agents": ["car", "traffic_light"],
+  "actions": {
+    "car": ["wait", "go", "idle"],
+    "traffic_light": ["red", "green"]
+  },
+  "transitions": [
+    { "from": "s0", "joint": ["wait", "red"], "to": "s0" },
+    { "from": "s0", "joint": ["go", "green"], "to": "s2" },
+    { "from": "s1", "joint": ["idle", "green"], "to": "s1" },
+    { "from": "s2", "joint": ["idle", "red"], "to": "s2" }
+  ],
+  "initial_state": "s0",
+  "labeling": {
+    "s0": ["red_light"],
+    "s1": ["moving"],
+    "s2": ["safe_crossing"]
+  },
+  "coalition": ["car"],
+  "formula_natatl": "<{car}, 3> X safe_crossing"
+}
+
+**Output sample**
+```json
+"strategy_natural": {
+    "car": [
+      {
+        "cond": "¬red_light",
+        "action": "go"
+      },
+      {
+        "cond": "red_light",
+        "action": "wait"
+      },
+      {
+        "cond": "T",
+        "action": "idle"
+      }
+    ]
+}
+
+**Your Task**
+Generate the strategy output for the following MAS.
+Description: [*DESCRIPTION*]
+Ensure the output is valid JSON and the complexity k_used does not exceed the k in the formula.
+Following mas json specification:
+
+[*MAS_SPEC*]
+
+Give the JSON strategy to met the formula.
